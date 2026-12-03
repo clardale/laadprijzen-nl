@@ -1,0 +1,28 @@
+# Laadprijzen NL: wat kost laden per kWh, per exploitant, elke dag vastgelegd
+
+De open NDW-gegevens geven alleen de prijzen van dit moment. Deze map bewaart ze elke dag, zodat je de
+prijs per exploitant over tijd kunt volgen. Bron: de tarieven en laadpunten van het
+[Nationaal Dataportaal Wegverkeer](https://opendata.ndw.nu) (CC0). Deze bewerking is vrij te gebruiken
+(CC0); een bronvermelding van [Tankschrift](https://tankschrift.nl/laden/) is welkom, niet verplicht.
+
+| bestand | inhoud |
+|---|---|
+| `data/laatste.csv` | de laatste dag, één rij per exploitant |
+| `data/geschiedenis.csv` | alle dagen sinds de start (3 december 2026) |
+
+Kolommen: `dag`, `exploitant`, `laadpunten` (alle punten van de exploitant in de NDW-lijst),
+`met_eenvoudig_tarief` (de punten waarvan de prijs alleen uit een energieprijs bestaat), `mediaan_eur_kwh`,
+`laagste_eur_kwh`, `hoogste_eur_kwh`.
+
+Let op wat dit is: de paalprijs zonder pas of abonnement ("ad hoc"), alleen punten met een eenvoudig
+tarief (geen starttarief, tijd- of parkeerkosten, geen tijdvakken) en alleen exploitanten met genoeg
+punten. Het is dus niet wat een laadpas kost.
+
+```python
+import csv, urllib.request
+url = "https://raw.githubusercontent.com/clardale/laadprijzen-nl/main/data/laatste.csv"
+rijen = list(csv.DictReader(urllib.request.urlopen(url).read().decode().splitlines()))
+print(min(rijen, key=lambda r: float(r["mediaan_eur_kwh"]))["exploitant"])
+```
+
+Uitleg en de prijzen op een pagina: [tankschrift.nl/laden](https://tankschrift.nl/laden/).
