@@ -14,6 +14,8 @@ Kolommen: `dag`, `exploitant`, `laadpunten` (alle punten van de exploitant in de
 `met_eenvoudig_tarief` (de punten waarvan de prijs alleen uit een energieprijs bestaat), `mediaan_eur_kwh`,
 `laagste_eur_kwh`, `hoogste_eur_kwh`.
 
+Elke dag om ongeveer 07:40 (Nederlandse tijd) haalt een GitHub-actie (`.github/workflows/bijwerken.yml`) de NDW-bestanden op en rekent de prijzen uit met `berekening.py`.
+
 Let op wat dit is: de paalprijs zonder pas of abonnement ("ad hoc"), alleen punten met een eenvoudig
 tarief (geen starttarief, tijd- of parkeerkosten, geen tijdvakken) en alleen exploitanten met genoeg
 punten. Het is dus niet wat een laadpas kost.

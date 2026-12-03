@@ -1,0 +1,21 @@
+name: bijwerken
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Haal de NDW-tarieven op en rekenen
+        run: python3 bijwerken.py
+      - name: Leg vast
+        run: |
+          git config user.name "Het bedrijf"
+          git config user.email "bedrijf@clardale.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: laadprijzen van $(date -u +%F)"
+          git push
