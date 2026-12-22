@@ -16,6 +16,11 @@ Kolommen: `dag`, `exploitant`, `laadpunten` (alle punten van de exploitant in de
 
 Elke dag om ongeveer 07:40 (Nederlandse tijd) haalt een GitHub-actie (`.github/workflows/bijwerken.yml`) de NDW-bestanden op en rekent de prijzen uit met `berekening.py`.
 
+Alle prijzen in deze bestanden zijn **zonder btw**, zoals NDW ze levert; tel er 21% bij op voor de prijs aan de
+paal. `laagste_eur_kwh` en `hoogste_eur_kwh` zijn het eerste en derde kwartiel (een kwart van de punten is
+goedkoper of duurder), niet de uiterste prijzen. Prijzen per gemeente, inclusief btw:
+[laadindex.clardale.com/laadprijs](https://laadindex.clardale.com/laadprijs).
+
 Let op wat dit is: de paalprijs zonder pas of abonnement ("ad hoc"), alleen punten met een eenvoudig
 tarief (geen starttarief, tijd- of parkeerkosten, geen tijdvakken) en alleen exploitanten met genoeg
 punten. Het is dus niet wat een laadpas kost.
